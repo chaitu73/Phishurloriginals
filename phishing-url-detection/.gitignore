@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+data/raw/*.csv
+data/processed/*.csv
+models/*.joblib
+reports/*.csv
+reports/*.json
+reports/*.png
+reports/*.pdf
+screenshots/*
+!screenshots/.gitkeep

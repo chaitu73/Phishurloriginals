@@ -1,0 +1,106 @@
+{
+  "model_version": "phishurloriginals-URL-RF-v2.0",
+  "training_data_type": "real_labeled_urls",
+  "training_data_source": "PhiUSIIL Phishing URL Dataset, UCI 967",
+  "source_label_mapping": {
+    "1": "Legitimate",
+    "0": "Phishing"
+  },
+  "algorithm": "RandomForestClassifier",
+  "accuracy": 0.9952,
+  "precision": 0.9982,
+  "recall": 0.9906,
+  "f1_score": 0.9944,
+  "roc_auc": 0.9974,
+  "confusion_matrix": [
+    [
+      26934,
+      36
+    ],
+    [
+      189,
+      19915
+    ]
+  ],
+  "true_positives": 19915,
+  "true_negatives": 26934,
+  "false_positives": 36,
+  "false_negatives": 189,
+  "specificity": 0.9987,
+  "balanced_accuracy": 0.9946,
+  "false_positive_rate": 0.0013,
+  "false_negative_rate": 0.0094,
+  "negative_predictive_value": 0.993,
+  "error_rate": 0.0048,
+  "matthews_correlation_coefficient": 0.9902,
+  "dataset_size": 235370,
+  "train_size": 141222,
+  "validation_size": 47074,
+  "features_used": [
+    "url_length",
+    "domain_length",
+    "path_length",
+    "subdomain_count",
+    "special_character_count",
+    "has_ip",
+    "has_https",
+    "dot_count",
+    "hyphen_count",
+    "digit_count",
+    "keyword_count"
+  ],
+  "feature_importances": {
+    "url_length": 0.0733609687200656,
+    "domain_length": 0.012261914937836417,
+    "path_length": 0.30633246878814274,
+    "subdomain_count": 0.015569476945255642,
+    "special_character_count": 0.021225096317308918,
+    "has_ip": 1.009396150252735e-07,
+    "has_https": 0.4322651898927568,
+    "dot_count": 0.015328304700790657,
+    "hyphen_count": 0.01673496630062361,
+    "digit_count": 0.10485240120466069,
+    "keyword_count": 0.0020691112529437968
+  },
+  "test_size": 47074,
+  "random_state": 42,
+  "split_strategy": "stratified hostname-grouped 60/20/20 split",
+  "probability_calibration": "Platt scaling on hostname-separated validation data",
+  "model_comparison": {
+    "Random Forest": {
+      "accuracy": 0.9952,
+      "precision": 0.9982,
+      "recall": 0.9906,
+      "f1_score": 0.9944,
+      "roc_auc": 0.9974
+    },
+    "Decision Tree": {
+      "accuracy": 0.9951,
+      "precision": 0.9981,
+      "recall": 0.9903,
+      "f1_score": 0.9942,
+      "roc_auc": 0.9966
+    },
+    "Logistic Regression": {
+      "accuracy": 0.9933,
+      "precision": 0.9991,
+      "recall": 0.9852,
+      "f1_score": 0.9921,
+      "roc_auc": 0.9962
+    },
+    "Support Vector Machine": {
+      "accuracy": 0.9931,
+      "precision": 0.9994,
+      "recall": 0.9845,
+      "f1_score": 0.9919,
+      "roc_auc": 0.9962
+    },
+    "XGBoost": {
+      "accuracy": 0.9952,
+      "precision": 0.9984,
+      "recall": 0.9903,
+      "f1_score": 0.9943,
+      "roc_auc": 0.9977
+    }
+  }
+}

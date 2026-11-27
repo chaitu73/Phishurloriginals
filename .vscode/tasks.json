@@ -1,0 +1,38 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "phishurloriginals Frontend",
+			"type": "shell",
+			"command": "npm.cmd",
+			"args": ["run", "dev", "--", "--host", "127.0.0.1"],
+			"options": {"cwd": "D:\\PhishingURL\\frontend"},
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "phishurloriginals Backend",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				"${workspaceFolder}\\backend\\run-with-mail.ps1"
+			],
+			"options": {"cwd": "D:\\PhishingURL\\backend"},
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "phishurloriginals ML API",
+			"type": "shell",
+			"command": ".\\.venv\\Scripts\\python.exe",
+			"args": ["-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8000"],
+			"options": {"cwd": "D:\\PhishingURL\\ml-service"},
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}

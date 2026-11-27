@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "PhishURLOriginals Protection",
+  "description": "Analyze the active page URL with PhishURLOriginals. This extension does not collect page content, cookies, forms, passwords, or authorization headers.",
+  "version": "1.0.0",
+  "action": {
+    "default_title": "PhishURLOriginals",
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://localhost:8081/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ]
+}

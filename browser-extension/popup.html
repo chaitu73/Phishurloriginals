@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="popup.css">
+  <title>PhishURLOriginals</title>
+</head>
+<body>
+  <main>
+    <h1>PhishURLOriginals</h1>
+    <p id="status" class="muted">Checking the active page...</p>
+    <div id="url" class="url"></div>
+    <div id="result" hidden>
+      <div id="risk" class="risk"></div>
+      <p id="summary"></p>
+      <p id="recommendation"></p>
+    </div>
+    <details id="settings">
+      <summary>Backend connection</summary>
+      <label for="backend">Backend URL</label>
+      <input id="backend" type="url" value="http://localhost:8081" autocomplete="url">
+      <label for="token">JWT token</label>
+      <input id="token" type="password" autocomplete="off" placeholder="Paste a login token">
+      <button id="save" type="button">Save connection</button>
+    </details>
+    <button id="analyze" type="button">Analyze active page</button>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, Arial, sans-serif;
+}
+
+body {
+  width: 360px;
+  margin: 0;
+  background: #07111f;
+  color: #e8f7ff;
+}
+
+main {
+  padding: 16px;
+}
+
+h1 {
+  margin: 0 0 12px;
+  color: #54d6ff;
+  font-size: 18px;
+}
+
+.url {
+  overflow-wrap: anywhere;
+  margin: 8px 0 12px;
+  padding: 8px;
+  border: 1px solid #1d3d57;
+  border-radius: 8px;
+  color: #a9bed0;
+  font-size: 12px;
+}
+
+.risk {
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.risk.safe { background: #123b32; color: #68f5ba; }
+.risk.suspicious { background: #4a3b12; color: #ffd76a; }
+.risk.phishing { background: #4a1821; color: #ff8e9d; }
+.risk.unknown { background: #2a3040; color: #cbd5e1; }
+.muted { color: #9bb0c1; }
+
+label {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+input {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px;
+  border: 1px solid #2a4a61;
+  border-radius: 6px;
+  background: #0b1928;
+  color: #fff;
+}
+
+button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 9px;
+  border: 0;
+  border-radius: 7px;
+  background: #12b6d8;
+  color: #041019;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+details {
+  margin-top: 12px;
+  font-size: 12px;
+}

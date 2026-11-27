@@ -1,0 +1,94 @@
+version: '3.8'
+
+services:
+  # MySQL Database
+  mysql:
+    image: mysql:8.4
+    container_name: phishurloriginals-mysql
+    restart: always
+    environment:
+      MYSQL_DATABASE: phishurloriginals_db
+      MYSQL_USER: phishurloriginals
+      MYSQL_PASSWORD: ${DATABASE_PASSWORD:-phishguard_secret_pass}
+      MYSQL_ROOT_PASSWORD: phishguard_root_secret_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Python ML Microservice
+  ml-service:
+    build:
+      context: ./ml-service
+      dockerfile: Dockerfile
+    container_name: phishurloriginals-ml-service
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # Spring Boot Backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: phishurloriginals-backend
+    restart: always
+    ports:
+      - "8081:8081"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - PORT=8081
+      - DATABASE_URL=jdbc:mysql://mysql:3306/phishurloriginals_db
+      - DATABASE_DRIVER=com.mysql.cj.jdbc.Driver
+      - DATABASE_USERNAME=phishurloriginals
+      - DATABASE_PASSWORD=${DATABASE_PASSWORD:-phishguard_secret_pass}
+      - JPA_DIALECT=org.hibernate.dialect.MySQLDialect
+      - HIBERNATE_DDL_AUTO=update
+      - JWT_SECRET=${JWT_SECRET:-PhishGuardSuperSecretJWTSigningKeyForProductionSecurityUseMinimum256BitsLongKey}
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID:-}
+      - ML_SERVICE_URL=http://ml-service:8000
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o-mini}
+      - CORS_ORIGINS=http://localhost,http://localhost:80,http://localhost:3000,http://localhost:5173
+      - MAIL_HOST=${MAIL_HOST:-}
+      - MAIL_PORT=${MAIL_PORT:-587}
+      - MAIL_USERNAME=${MAIL_USERNAME:-}
+      - MAIL_PASSWORD=${MAIL_PASSWORD:-}
+      - MAIL_FROM=${MAIL_FROM:-}
+      - MAIL_SMTP_AUTH=${MAIL_SMTP_AUTH:-true}
+      - MAIL_STARTTLS_ENABLE=${MAIL_STARTTLS_ENABLE:-true}
+      - FRONTEND_BASE_URL=${FRONTEND_BASE_URL:-http://localhost}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      ml-service:
+        condition: service_healthy
+
+  # React Frontend (Nginx static server & API reverse proxy)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_GOOGLE_CLIENT_ID: ${VITE_GOOGLE_CLIENT_ID:-}
+    container_name: phishurloriginals-frontend
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  mysql_data:

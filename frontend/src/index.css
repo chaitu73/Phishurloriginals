@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    background-color: #E4EBD2;
+    color: #171C1C;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #E4EBD2;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #171C1C;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #171C1C;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-[#E4EBD2]/90 backdrop-blur-md border border-[#171C1C]/20 rounded-xl shadow-sm;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-200 hover:bg-[#E4EBD2] hover:border-[#171C1C]/40 hover:shadow-md hover:shadow-[#171C1C]/10;
+  }
+
+  .btn-primary {
+    @apply bg-[#171C1C] hover:bg-[#171C1C]/90 text-[#E4EBD2] font-medium px-4 py-2 rounded-lg shadow-sm hover:shadow-[#171C1C]/20 transition-all duration-200 flex items-center gap-2 text-sm;
+  }
+
+  .btn-emerald {
+    @apply bg-[#171C1C] hover:bg-[#171C1C]/90 text-[#E4EBD2] font-medium px-4 py-2 rounded-lg shadow-sm hover:shadow-[#171C1C]/20 transition-all duration-200 flex items-center gap-2 text-sm;
+  }
+
+  .btn-secondary {
+    @apply bg-[#E4EBD2] hover:bg-[#E4EBD2]/80 text-[#171C1C] font-medium px-4 py-2 rounded-lg border border-[#171C1C]/20 transition-all duration-200 flex items-center gap-2 text-sm;
+  }
+
+  .btn-danger {
+    @apply bg-[#171C1C]/10 hover:bg-[#171C1C]/20 text-[#171C1C] font-medium px-4 py-2 rounded-lg border border-[#171C1C]/20 transition-all duration-200 text-sm;
+  }
+
+  .input-field {
+    @apply w-full bg-[#E4EBD2] border border-[#171C1C]/20 text-[#171C1C] placeholder-[#171C1C]/60 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#171C1C]/40 focus:border-[#171C1C]/60 transition-all duration-200;
+  }
+}
+
+@layer utilities {
+  .notice-text,
+  .notice-text * {
+    color: #171C1C !important;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-[#171C1C] via-[#171C1C] to-[#171C1C] bg-clip-text text-transparent;
+  }
+  .text-gradient-indigo {
+    @apply bg-gradient-to-r from-[#171C1C] to-[#171C1C] bg-clip-text text-transparent;
+  }
+  .text-gradient-emerald {
+    @apply bg-gradient-to-r from-[#171C1C] to-[#171C1C] bg-clip-text text-transparent;
+  }
+  .scanner-line {
+    animation: scan 2s linear infinite;
+  }
+
+  [class~="border-white/5"],
+  [class~="border-white/8"],
+  [class~="border-white/10"],
+  [class~="border-white/15"],
+  [class~="border-white/20"] {
+    border-color: #E4EBD2;
+  }
+
+  [class~="bg-white/5"] {
+    background-color: rgb(23 28 28 / 5%);
+  }
+
+  [class~="bg-white/3"] {
+    background-color: rgb(23 28 28 / 3%);
+  }
+
+  [class~="bg-white/[0.04]"] {
+    background-color: rgb(23 28 28 / 4%);
+  }
+
+  [class~="bg-white/10"] {
+    background-color: rgb(23 28 28 / 10%);
+  }
+
+  [class~="hover:bg-white/5"]:hover {
+    background-color: rgb(23 28 28 / 5%);
+  }
+
+  [class~="hover:bg-white/3"]:hover {
+    background-color: rgb(23 28 28 / 3%);
+  }
+
+  [class~="hover:bg-white/10"]:hover {
+    background-color: rgb(23 28 28 / 10%);
+  }
+
+  [class~="text-white"] {
+    color: #E4EBD2;
+  }
+
+  [class~="bg-white"] {
+    background-color: #E4EBD2;
+  }
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(600%); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-slideIn {
+  animation: slideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+

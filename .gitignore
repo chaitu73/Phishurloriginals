@@ -1,0 +1,24 @@
+# Environment files
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Generated dependencies and build output
+**/node_modules/
+**/dist/
+**/target/
+**/.venv/
+**/venv/
+**/__pycache__/
+**/.pytest_cache/
+*.py[cod]
+*.log
+
+# Local tooling and downloaded archives
+/maven/
+/maven.zip
+/phishurloriginals-source.zip
+/package-lock.json
